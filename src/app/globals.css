@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Dark Theme Colors - Professional RouteMap Design */
+.card {
+    background-color: #242323;
+    /* exact dark base color */
+    background-image: repeating-linear-gradient(-45deg,
+            /* angle changed to right-to-left */
+            rgba(255, 255, 255, 0.04) 0px,
+            /* thin light gray line */
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px,
+            transparent 10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* soft border */
+    border-radius: 12px;
+    padding: 20px 5px 5px 5px;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    /* soft shadow like dashboard */
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+:root {
+    /* Background Colors */
+    --bg-primary: #0f1419;
+    --bg-secondary: #1a1f2e;
+    --bg-tertiary: #252b3b;
+    --bg-card: #1e2738;
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-tertiary: #6b7280;
+
+    /* Accent Colors */
+    --accent-blue: #3b82f6;
+    --accent-blue-hover: #2563eb;
+    --accent-blue-light: #60a5fa;
+
+    /* Border Colors */
+    --border-primary: #2d3748;
+    --border-secondary: #374151;
+
+    /* Status Colors */
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+/* Input Field Styling */
+input::placeholder {
+    color: var(--text-tertiary);
+    opacity: 0.6;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary) !important;
+    -webkit-box-shadow: 0 0 0px 1000px var(--bg-secondary) inset !important;
+    box-shadow: 0 0 0px 1000px var(--bg-secondary) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Cursor Pointer */
+button,
+[type="button"],
+[type="submit"] {
+    cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    cursor: text;
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+/* Custom Map Marker Styles */
+.custom-marker {
+    cursor: grab !important;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.custom-marker:active {
+    cursor: grabbing !important;
+}
+
+.leaflet-marker-draggable {
+    cursor: grab !important;
+}
+
+.leaflet-marker-draggable:active {
+    cursor: grabbing !important;
+}
+
+.leaflet-dragging .leaflet-marker-draggable {
+    cursor: grabbing !important;
+}
